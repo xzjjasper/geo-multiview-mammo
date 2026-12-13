@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "geo-multiview-mammo"
+version = "1.0.0"
+description = "Geometrically-constrained 4-view explainable mammogram abnormality classification and weakly-supervised localization with DINOv3 PEFT and Mammo-FM"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "Jasper Xiang"},
+]
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.4.0",
+    "torchvision>=0.19.0",
+    "timm>=1.0.15",
+    "transformers>=4.56.0",
+    "huggingface-hub>=0.25.0",
+    "efficientnet-pytorch>=0.7.1",
+    "peft>=0.14.0",
+    "accelerate>=1.0.0",
+    "safetensors>=0.4.5",
+    "numpy>=1.26.0",
+    "pandas>=2.2.0",
+    "scikit-learn>=1.5.0",
+    "scipy>=1.13.0",
+    "pillow>=10.4.0",
+    "pyyaml>=6.0.2",
+    "tqdm>=4.66.0",
+    "matplotlib>=3.9.0",
+    "wandb>=0.18.0",
+    "einops>=0.8.0",
+]
+
+[project.optional-dependencies]
+data = [
+    "kagglehub>=0.3.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.6.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["src*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

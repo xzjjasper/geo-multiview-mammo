@@ -1,0 +1,41 @@
+{
+  "download_path": "/root/.cache/kagglehub/datasets/shantanughosh/vindr-mammogram-dataset-dicom-to-png/versions/1",
+  "top_entries": [
+    "images_png"
+  ],
+  "total_pngs_found": 20000,
+  "manifest_matched_images": 19999,
+  "manifest_missing_images": 0,
+  "missing_examples": [],
+  "sampled_count": 600,
+  "size_hw_counts": {
+    "1520x912": 600
+  },
+  "mode_counts": {
+    "L": 600
+  },
+  "chest_wall_side_by_view": {
+    "L_CC": {
+      "LEFT": 173
+    },
+    "L_MLO": {
+      "LEFT": 142
+    },
+    "R_CC": {
+      "RIGHT": 141
+    },
+    "R_MLO": {
+      "RIGHT": 144
+    }
+  },
+  "rendered_bbox_samples": [
+    "sample_00_L_MLO_003700f3.jpg",
+    "sample_01_L_CC_003700f3.jpg",
+    "sample_02_R_MLO_008b8e61.jpg",
+    "sample_03_R_CC_008b8e61.jpg",
+    "sample_04_L_MLO_00a369b4.jpg",
+    "sample_05_R_CC_012e0595.jpg",
+    "sample_06_R_MLO_012e0595.jpg",
+    "sample_07_L_CC_012e0595.jpg"
+  ]
+}

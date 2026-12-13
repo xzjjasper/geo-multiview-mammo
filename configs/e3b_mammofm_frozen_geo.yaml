@@ -1,0 +1,48 @@
+exp_name: e3b_mammofm_frozen_geo
+seed: 42
+wandb_project: mammo-501-vindr
+
+data:
+  img_h: 1520
+  img_w: 912
+  val_fold: 0
+  flip_mode: R
+
+backbone:
+  type: mammo_fm
+  checkpoint_path: pretrained/mammo_fm_clip.tar
+  timm_name: tf_efficientnet_b5.ns_jft_in1k
+  peft_mode: frozen
+  gradient_checkpointing: false
+
+model:
+  embed_dim: 384
+  grid_h: 48
+  grid_w: 28
+  fusion_mode: full_geo_bilateral
+  num_ipsi_layers: 2
+  num_heads: 8
+  ap_band_delta: 3
+  bilateral_radius: 4
+  dropout: 0.1
+  head_dropout: 0.2
+
+loss:
+  w_findings: 2.0
+  w_suspicious: 1.0
+  w_birads: 0.5
+  w_density: 0.2
+  w_asym: 0.05
+  asl_gamma_neg: 3.0
+  asl_clip: 0.05
+
+train:
+  batch_size: 4
+  grad_accum: 4
+  num_workers: 6
+  balanced_sampling: true
+  stage1_epochs: 10
+  stage2_epochs: 0
+  head_lr: 3.0e-4
+  weight_decay: 1.0e-2
+  patience: 4
